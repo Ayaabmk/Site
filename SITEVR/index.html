@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbershop • Coiffure Homme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #0a0a0a;
+            --off-black: #111111;
+            --gold: #c9a96e;
+            --gold-light: #e8c98a;
+            --white: #f5f0eb;
+            --grey: #888;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 48px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            opacity: 0.7;
+            transition: opacity 0.3s, color 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+        /* ── HERO VIDEO ── */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-video-wrap {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: var(--black);
+        }
+        .hero-video-wrap video {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            opacity: 0;
+            animation: fadeInVideo 2.2s 0.3s forwards ease;
+        }
+        @keyframes fadeInVideo {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(1.05); }
+            to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                    linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.2) 40%, rgba(10,10,10,0.7) 80%, rgba(10,10,10,1) 100%),
+                    linear-gradient(to right, rgba(10,10,10,0.4) 0%, transparent 40%, transparent 60%, rgba(10,10,10,0.4) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding-top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            padding-bottom: 80px;
+        }
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0;
+            animation: slideUp 1s 1.2s forwards ease;
+        }
+        .hero-scroll {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: slideUp 1s 1.8s forwards ease;
+        }
+        .hero-scroll span {
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--grey);
+        }
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s infinite 2s;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.4; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.1); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── SECTION BASE ── */
+        section {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .section-label::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 48px;
+        }
+
+        /* ── ABOUT ── */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            border-top: 1px solid rgba(201,169,110,0.15);
+        }
+        .about-text p {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: rgba(245,240,235,0.7);
+            margin-bottom: 20px;
+        }
+        .about-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .stat {
+            border-left: 1px solid var(--gold);
+            padding-left: 24px;
+        }
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-top: 4px;
+        }
+
+        /* ── PRESTATIONS ── */
+        #services {
+            border-top: 1px solid rgba(201,169,110,0.15);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+        .service-card {
+            background: var(--off-black);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover { background: #161616; }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            opacity: 0.5;
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+        }
+        .service-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 14px;
+        }
+        .service-desc {
+            font-size: 0.8rem;
+            color: var(--grey);
+            line-height: 1.7;
+        }
+        .service-price {
+            margin-top: 24px;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+        }
+
+        /* ── GALLERY ── */
+        #gallery {
+            border-top: 1px solid rgba(201,169,110,0.15);
+        }
+        .gallery-intro {
+            font-size: 0.9rem;
+            color: rgba(245,240,235,0.55);
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 48px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+            gap: 4px;
+        }
+        .gallery-item {
+            aspect-ratio: 3/4;
+            background: #1a1a1a;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item:first-child {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: brightness(0.85) grayscale(0.2);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.06);
+            filter: brightness(1) grayscale(0);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,10,10,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay-icon {
+            width: 48px; height: 48px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        /* Placeholder pour photos */
+        .photo-placeholder {
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: rgba(201,169,110,0.3);
+        }
+        .photo-placeholder svg { opacity: 0.3; }
+        .photo-placeholder span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            border-top: 1px solid rgba(201,169,110,0.15);
+            text-align: center;
+            padding-bottom: 120px;
+        }
+        #contact .section-label { justify-content: center; }
+        #contact .section-label::after { display: none; }
+        #contact .section-label::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+        .contact-text {
+            font-size: 1rem;
+            color: rgba(245,240,235,0.6);
+            line-height: 1.8;
+            max-width: 440px;
+            margin: 0 auto 48px;
+        }
+        .snap-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 44px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.72rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            transition: background 0.3s, color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .snap-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+            z-index: 0;
+        }
+        .snap-btn:hover::before { transform: scaleX(1); }
+        .snap-btn:hover { color: var(--black); }
+        .snap-btn span, .snap-btn svg { position: relative; z-index: 1; }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid rgba(201,169,110,0.1);
+            padding: 32px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        footer p {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--grey);
+            text-transform: uppercase;
+        }
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            opacity: 0.6;
+        }
+
+        /* Burger caché sur desktop */
+        .burger { display: none; }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(32px) scale(0.98);
+            transition: opacity 0.75s cubic-bezier(.23,1,.32,1), transform 0.75s cubic-bezier(.23,1,.32,1);
+        }
+        .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal-up.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── LIGHTBOX ── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+        .lightbox-close {
+            position: absolute;
+            top: 32px; right: 40px;
+            font-size: 2rem;
+            color: var(--gold);
+            cursor: none;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        /* ── RESPONSIVE ── */
+
+        /* Tablette (max 1024px) */
+        @media (max-width: 1024px) {
+            nav { padding: 22px 32px; }
+            section { padding: 80px 32px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            #about { gap: 48px; }
+        }
+
+        /* Mobile (max 768px) */
+        @media (max-width: 768px) {
+
+            /* NAV BURGER */
+            nav { padding: 18px 20px; }
+            .nav-links {
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(10,10,10,0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 36px;
+                display: flex;
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-12px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+                z-index: 99;
+            }
+            .nav-links.open {
+                opacity: 1;
+                pointer-events: all;
+                transform: translateY(0);
+            }
+            .nav-links a { font-size: 1rem; letter-spacing: 0.3em; }
+            .burger {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                z-index: 101;
+                background: none;
+                border: none;
+                padding: 4px;
+            }
+            .burger span {
+                display: block;
+                width: 24px;
+                height: 1px;
+                background: var(--gold);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+            .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+            .burger.open span:nth-child(2) { opacity: 0; }
+            .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+            /* HERO VIDEO — sur mobile, la vidéo est affichée en entier (contain) centrée */
+            #hero { height: 100svh; }
+            .hero-video-wrap {
+                background: var(--black);
+            }
+            .hero-video-wrap video {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center center;
+            }
+            .hero-content {
+                padding-bottom: 40px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .hero-overlay {
+                background:
+                        linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.1) 30%, rgba(10,10,10,0.6) 75%, rgba(10,10,10,1) 100%);
+            }
+            .hero-tagline {
+                font-size: clamp(0.65rem, 3.5vw, 0.85rem);
+                letter-spacing: 0.25em;
+            }
+
+            /* SECTIONS */
+            section { padding: 60px 20px; }
+            .section-title { font-size: clamp(2rem, 8vw, 3rem); margin-bottom: 32px; }
+
+            /* ABOUT */
+            #about {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-text p { font-size: 0.88rem; }
+            .about-stats { flex-direction: row; flex-wrap: wrap; gap: 20px; }
+            .stat { flex: 1 1 40%; }
+            .stat-num { font-size: 2.2rem; }
+
+            /* SERVICES */
+            .services-grid { grid-template-columns: 1fr; gap: 2px; }
+            .service-card { padding: 28px 22px; }
+            .service-name { font-size: 1.25rem; }
+            .service-desc { font-size: 0.78rem; }
+
+            /* GALLERY */
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3px;
+            }
+            .gallery-item:first-child {
+                grid-column: span 2;
+                aspect-ratio: 4/3;
+            }
+            .gallery-item { aspect-ratio: 1/1; }
+            .gallery-intro { font-size: 0.82rem; margin-bottom: 28px; }
+
+            /* CONTACT */
+            #contact { padding-bottom: 80px; }
+            .contact-text { font-size: 0.88rem; }
+            .snap-btn { padding: 16px 28px; font-size: 0.68rem; letter-spacing: 0.2em; }
+
+            /* FOOTER */
+            footer {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                padding: 28px 20px;
+            }
+        }
+
+        /* Très petits écrans (max 380px) */
+        @media (max-width: 380px) {
+            .about-stats { flex-direction: column; }
+            .services-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:first-child { grid-column: span 1; aspect-ratio: 3/2; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-logo">Reda Gros pec</div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about" onclick="closeNav()">À propos</a></li>
+        <li><a href="#services" onclick="closeNav()">Prestations</a></li>
+        <li><a href="#gallery" onclick="closeNav()">Galerie</a></li>
+        <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+    <div class="hero-video-wrap">
+        <video autoplay muted loop playsinline>
+            <source src="logo-video.mov" type="video/mp4">
+        </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-tagline">Coiffure Homme • Bagnolet</p>
+        <div class="hero-scroll">
+            <span>Découvrir</span>
+            <div class="scroll-line"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-text">
+        <div class="section-label">À propos</div>
+        <h2 class="section-title">L'art de la<br><em>coupe parfaite</em></h2>
+        <p>Passionné par la coiffure masculine, je mets mon savoir-faire à votre service pour vous offrir une prestation sur-mesure.</p>
+        <p>Chaque coupe est faite avec précision — du dégradé le plus fin aux traits les plus nets. Mon objectif : que vous repartiez avec exactement la coupe que vous aviez en tête.</p>
+    </div>
+    <div class="about-stats">
+        <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Satisfaction client</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">Sur‑mesure</div>
+            <div class="stat-label">Chaque prestation</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">Fit'Care Bagnolet</div>
+            <div class="stat-label">Ou à domicile</div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="section-label">Prestations</div>
+    <h2 class="section-title">Ce que<br><em>je propose</em></h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-num">01</div>
+            <div class="service-name">Coupe Tondeuse</div>
+            <div class="service-desc">Conseils personnalisés, coupe à la tondeuse et coiffage soigné pour un rendu net et impeccable.</div>
+            <div class="service-price">20 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">02</div>
+            <div class="service-name">Coupe aux Ciseaux</div>
+            <div class="service-desc">Coupe travaillée aux ciseaux avec conseils sur-mesure et coiffage final pour un look précis et élégant.</div>
+            <div class="service-price">25 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">03</div>
+            <div class="service-name">Taille de Barbe</div>
+            <div class="service-desc">Taille à la tondeuse avec rasage des contours (cou & joues) pour une barbe propre et bien définie.</div>
+            <div class="service-price">15 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">04</div>
+            <div class="service-name">Contours Cheveux</div>
+            <div class="service-desc">Mise en forme des contours, des tempes et de la nuque pour un look net et défini au millimètre.</div>
+            <div class="service-price">10 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">05</div>
+            <div class="service-name">Forfait Tondeuse + Barbe</div>
+            <div class="service-desc">Coupe tondeuse + coiffage + barbe. Le combo parfait pour repartir au top de votre style.</div>
+            <div class="service-price">25 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">06</div>
+            <div class="service-name">Forfait Ciseaux + Barbe</div>
+            <div class="service-desc">Coupe ciseaux + coiffage + barbe. La prestation complète pour un résultat soigné de la tête aux pieds.</div>
+            <div class="service-price">30 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">07</div>
+            <div class="service-name">Coupe Enfant</div>
+            <div class="service-desc">Coupe adaptée aux moins de 15 ans, réalisée avec soin et patience pour un résultat qui leur ressemble.</div>
+            <div class="service-price">15 €&nbsp;· 30 min</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">08</div>
+            <div class="service-name">À Domicile</div>
+            <div class="service-desc">Je me déplace chez vous. Confort total, résultat professionnel. Disponible sur Argenteuil et alentours.</div>
+            <div class="service-price">Nous contacter</div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="section-label">Galerie</div>
+    <h2 class="section-title">Mes<br><em>réalisations</em></h2>
+    <p class="gallery-intro">Remplacez les espaces ci-dessous par vos propres photos en éditant le fichier HTML — cherchez les balises &lt;img&gt; dans la section galerie.</p>
+    <div class="gallery-grid">
+
+        <!-- Photo 1 — grande -->
+        <div class="gallery-item" onclick="openLight(this)">
+            <!-- REMPLACEZ src="" par le chemin de votre photo, ex: src="photos/coupe1.jpg" -->
+            <img src="photos/coupe2.jpg" alt="Réalisation 1" onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='flex'">
+            <div class="photo-placeholder" style="display:flex">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Insérez votre photo ici</span>
+            </div>
+            <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="gallery-item" onclick="openLight(this)">
+            <img src="photos/coupe1.jpg" alt="Réalisation 2" onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='flex'">
+            <div class="photo-placeholder" style="display:flex">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Insérez votre photo ici</span>
+            </div>
+            <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="gallery-item" onclick="openLight(this)">
+            <img src="photos/coupe3.JPG" alt="Réalisation 3" onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='flex'">
+            <div class="photo-placeholder" style="display:flex">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Insérez votre photo ici</span>
+            </div>
+            <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="gallery-item" onclick="openLight(this)">
+            <img src="photos/coupe4.JPG" alt="Réalisation 4" onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='flex'">
+            <div class="photo-placeholder" style="display:flex">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Insérez votre photo ici</span>
+            </div>
+            <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+
+        <!-- Photo 5 -->
+        <div class="gallery-item" onclick="openLight(this)">
+            <img src="photos" alt="Réalisation 5" onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='flex'">
+            <div class="photo-placeholder" style="display:flex">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Aya star</span>
+            </div>
+            <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+
+        <!-- Photo 6 -->
+        <div class="gallery-item" onclick="openLight(this)">
+            <img src="" alt="Réalisation 6" onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='flex'">
+            <div class="photo-placeholder" style="display:flex">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Aya star</span>
+            </div>
+            <div class="gallery-overlay"><div class="gallery-overlay-icon">+</div></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Prendre<br><em>rendez-vous</em></h2>
+    <p class="contact-text">Une question ? Envie de réserver ? Contactez-moi directement sur Snapchat — je réponds rapidement.</p>
+    <a href="https://www.snapchat.com/add/redadu93100" target="_blank" class="snap-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.166 2c1.112 0 4.886.31 6.605 4.308.581 1.353.443 3.68.347 5.223l-.014.236c-.005.083.085.186.198.21l.049.008c.337.043.955.124 1.532.326.476.167.705.39.698.68-.008.3-.253.52-.74.655-.097.026-.208.053-.328.08-.513.117-1.286.293-1.495.863a.756.756 0 0 0 .037.61c.368.762 1.497 2.62 3.266 3.033.2.047.337.217.33.415-.005.154-.1.293-.268.388-.452.253-1.21.457-2.25.607-.064.01-.112.067-.134.184l-.058.314c-.058.3-.215.454-.468.454-.133 0-.303-.035-.52-.07a7.066 7.066 0 0 0-1.043-.082c-.36 0-.73.032-1.1.153-1.122.368-1.994 1.406-3.633 1.406h-.052c-1.64 0-2.539-1.038-3.662-1.406a4.515 4.515 0 0 0-1.1-.153c-.398 0-.77.04-1.064.085-.216.034-.383.067-.516.067-.254 0-.41-.153-.468-.454l-.058-.314c-.022-.117-.07-.174-.134-.184-1.04-.15-1.797-.354-2.25-.607-.167-.095-.262-.234-.267-.388-.008-.198.13-.368.329-.415 1.769-.414 2.898-2.271 3.266-3.034a.754.754 0 0 0 .037-.609c-.21-.57-.982-.746-1.496-.863a5.06 5.06 0 0 1-.328-.08c-.514-.143-.753-.372-.74-.68.012-.278.245-.502.724-.672.572-.199 1.19-.28 1.527-.32l.049-.009c.113-.024.203-.126.198-.21l-.013-.235c-.097-1.543-.235-3.87.346-5.224C7.28 2.31 11.054 2 12.166 2z"/></svg>
+        <span>@redadu93100</span>
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">The Barber</div>
+    <p>© Coiffure Homme • A l'intérieur du FITNESS PARK, 3 Rue Angela Davis, 93170 Bagnolet</p>
+    <p>Snapchat : @redadu93100</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLight()">
+    <button class="lightbox-close" onclick="closeLight()">×</button>
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+    // ── PARTICLES sur le hero ──
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0.35';
+    document.getElementById('hero').appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < 55; i++) {
+        particles.push({
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: -Math.random() * 0.5 - 0.1,
+            size: Math.random() * 1.5 + 0.3,
+            alpha: Math.random() * 0.6 + 0.1,
+            life: Math.random()
+        });
+    }
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.life += 0.003;
+            if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+            const pulse = 0.5 + 0.5 * Math.sin(p.life * Math.PI * 2);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(201,169,110,${p.alpha * pulse})`;
+            ctx.fill();
+        });
+        // lignes entre particules proches
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 100) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(201,169,110,${0.08 * (1 - dist/100)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // ── BURGER MENU ──
+    function toggleNav() {
+        const nav = document.getElementById('navLinks');
+        const burger = document.getElementById('burger');
+        nav.classList.toggle('open');
+        burger.classList.toggle('open');
+        document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeNav() {
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('burger').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // ── VIDEO AUTOPLAY MOBILE (contournement iOS/Android) ──
+    const heroVideo = document.querySelector('.hero-video-wrap video');
+    if (heroVideo) {
+        heroVideo.setAttribute('playsinline', '');
+        heroVideo.setAttribute('muted', '');
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {
+            // Si bloqué, on tente au premier touch
+            document.addEventListener('touchstart', () => heroVideo.play(), { once: true });
+        });
+    }
+
+    // ── PARALLAX hero (désactivé sur mobile pour éviter le mauvais cadrage) ──
+    const isMobile = () => window.innerWidth <= 768;
+    window.addEventListener('scroll', () => {
+        if (!heroVideo || isMobile()) return;
+        const scrollY = window.scrollY;
+        heroVideo.style.transform = `translate(-50%, calc(-50% + ${scrollY * 0.3}px))`;
+    }, { passive: true });
+
+    // ── TYPED TEXT sur la tagline ──
+    const taglineEl = document.querySelector('.hero-tagline');
+    if (taglineEl) {
+        const text = taglineEl.textContent;
+        taglineEl.textContent = '';
+        taglineEl.style.opacity = '1';
+        taglineEl.style.animation = 'none';
+        let i = 0;
+        setTimeout(() => {
+            const type = () => {
+                if (i < text.length) {
+                    taglineEl.textContent += text[i++];
+                    setTimeout(type, 55);
+                }
+            };
+            type();
+        }, 1400);
+    }
+
+    // ── COMPTEUR animé ──
+    function animateCounter(el, target, suffix = '') {
+        let start = 0;
+        const duration = 1800;
+        const step = (timestamp) => {
+            if (!start) start = timestamp;
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(ease * target) + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }
+
+    // ── SCROLL REVEAL avancé ──
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                const delay = e.target.dataset.delay || 0;
+                setTimeout(() => {
+                    e.target.classList.add('revealed');
+                }, delay);
+                revealObserver.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.service-card').forEach((el, i) => {
+        el.dataset.delay = i * 80;
+        el.classList.add('reveal-item');
+        revealObserver.observe(el);
+    });
+    document.querySelectorAll('.gallery-item').forEach((el, i) => {
+        el.dataset.delay = i * 60;
+        el.classList.add('reveal-item');
+        revealObserver.observe(el);
+    });
+    document.querySelectorAll('.stat').forEach((el, i) => {
+        el.dataset.delay = i * 120;
+        el.classList.add('reveal-item');
+        revealObserver.observe(el);
+    });
+    document.querySelectorAll('.about-text p, .section-title, .section-label, .contact-text, .gallery-intro').forEach((el, i) => {
+        el.dataset.delay = i * 100;
+        el.classList.add('reveal-up');
+        revealObserver.observe(el);
+    });
+
+    // ── GOLD LINE qui traverse les sections au scroll ──
+    const progressBar = document.createElement('div');
+    progressBar.style.cssText = 'position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,var(--gold),var(--gold-light));z-index:200;transition:width 0.1s linear;width:0%';
+    document.body.appendChild(progressBar);
+    window.addEventListener('scroll', () => {
+        const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // ── HOVER MAGNÉTIQUE sur le bouton snap ──
+    const snapBtn = document.querySelector('.snap-btn');
+    if (snapBtn) {
+        snapBtn.addEventListener('mousemove', e => {
+            const rect = snapBtn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            snapBtn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+        });
+        snapBtn.addEventListener('mouseleave', () => {
+            snapBtn.style.transform = 'translate(0,0)';
+            snapBtn.style.transition = 'transform 0.5s cubic-bezier(.23,1,.32,1)';
+        });
+    }
+
+    // Lightbox
+    function openLight(el) {
+        const img = el.querySelector('img');
+        if (!img || !img.src || img.style.display === 'none') return;
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLight() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLight(); });
+</script>
+</body>
+</html>
